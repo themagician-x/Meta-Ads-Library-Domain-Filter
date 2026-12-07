@@ -1,7 +1,12 @@
 /* ---------- Matched ad cards ---------- */
 
+/* Only cards that are position: static get this (set from content.js). Forcing
+   relative on cards Facebook or other extensions position absolutely makes them overlap. */
+.adf-pos {
+  position: relative;
+}
+
 .adf-marked {
-  position: relative !important;
   /* Own stacking context: the box/label layer with the card, so Facebook's
      sticky header still covers them when the card scrolls underneath. */
   isolation: isolate;

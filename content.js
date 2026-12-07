@@ -161,8 +161,13 @@ function applyCard(card, match) {
   card.dataset.adfState = target;
   clearTimeout(card._adfTimer);
 
+  // The red box needs a positioned card, but never override the page's own positioning.
+  if (target && !card.classList.contains('adf-pos') && getComputedStyle(card).position === 'static') {
+    card.classList.add('adf-pos');
+  }
+
   if (target === '') {
-    card.classList.remove('adf-marked', 'adf-hidden', 'adf-leaving');
+    card.classList.remove('adf-marked', 'adf-hidden', 'adf-leaving', 'adf-pos');
     delete card.dataset.adfMatch;
     return;
   }
